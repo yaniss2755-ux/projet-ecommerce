@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AzazgaStore PC - Inscription</title>
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="../style/formulaires.css">
+</head>
+<body>
+
+    <nav>
+        <a href="../index.html" class="logo">Azazga<span>Store</span> PC</a>
+        <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </button>
+        <ul id="menuNav">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="produits.html">Produits</a></li>
+            <li><a href="panier.html" class="panier-btn">🛒 Panier <span id="compteurPanier">0</span></a></li>
+            <li><a href="connexion.html" id="lienConnexion">Connexion</a></li>
+            <li><a href="inscription.html" class="actif">Inscription</a></li>
+        </ul>
+    </nav>
+
+    <div class="form-page">
+        <div class="form-card">
+            <h2>📝 Créer un compte</h2>
+            <p class="form-sous-titre">Rejoignez AzazgaStore PC</p>
+
+            <div id="messageInscription" class="message" style="display:none;"></div>
+
+            <form id="formInscription" onsubmit="soumettreInscription(event)" novalidate>
+
+                <div class="champ-row">
+                    <div class="champ">
+                        <label for="prenom">Prénom *</label>
+                        <input type="text" id="prenom" placeholder="Karim">
+                        <span class="erreur" id="errPrenom"></span>
+                    </div>
+                    <div class="champ">
+                        <label for="nom">Nom *</label>
+                        <input type="text" id="nom" placeholder="Benali">
+                        <span class="erreur" id="errNom"></span>
+                    </div>
+                </div>
+
+                <div class="champ">
+                    <label for="email">Adresse email *</label>
+                    <input type="email" id="email" placeholder="karim@mail.com">
+                    <span class="erreur" id="errEmail"></span>
+                </div>
+
+                <div class="champ">
+                    <label for="motDePasse">Mot de passe *</label>
+                    <input type="password" id="motDePasse" placeholder="Min. 8 car., 1 majuscule, 1 chiffre, 1 symbole">
+                    <span class="erreur" id="errMotDePasse"></span>
+                    <!-- indicateur de force -->
+                    <div class="force-mdp">
+                        <div class="barre-force" id="barreForceMdp">
+                            <div id="niveauForce"></div>
+                        </div>
+                        <span id="texteForce"></span>
+                    </div>
+                </div>
+
+                <div class="champ">
+                    <label for="confirmation">Confirmer le mot de passe *</label>
+                    <input type="password" id="confirmation" placeholder="Répéter le mot de passe">
+                    <span class="erreur" id="errConfirmation"></span>
+                </div>
+
+                <button type="submit" class="btn-bleu btn-form">Créer mon compte</button>
+            </form>
+
+            <p class="form-lien">
+                Déjà un compte ? <a href="connexion.html">Se connecter</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="../javascript/auth.js"></script>
+    <script src="../javascript/panier.js"></script>
+    <script src="../javascript/produits.js"></script>
+    <script>
+        window.onload = function() {
+            majCompteurPanier();
+        };
+
+        // expressions regulieres
+        var regexEmail    = /^[a-zA-Z0-9._\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
+        var regexNom      = /^[A-Za-zÀ-ÿ\s'\-]{2,50}$/;
+        var regexMotDePasse = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*\-_])[A-Za-z0-9!@#$%^&*\-_]{8,}$/;
+
+        // calcul de la force du mot de passe en temps reel
+        document.getElementById("motDePasse").addEventListener("input", function() {
+            var mdp = this.value;
+            var force = 0;
+            var texte = "";
+            var couleur = "";
+
+            if (mdp.length >= 8) force++;
+            if (/[A-Z]/.test(mdp)) force++;
+            if (/[0-9]/.test(mdp)) force++;
+            if (/[!@#$%^&*\-_]/.test(mdp)) force++;
+
+            var niveau = document.getElementById("niveauForce");
+            var texteForce = document.getElementById("texteForce");
+
+            if (mdp.length == 0) {
+                niveau.style.width = "0%";
+                texteForce.textContent = "";
+            } else if (force <= 1) {
+                niveau.style.width = "25%";
+                niveau.style.background = "#e53935";
+                texteForce.textContent = "Faible";
+                texteForce.style.color = "#e53935";
+            } else if (force == 2) {
+                niveau.style.width = "50%";
+                niveau.style.background = "#fb8c00";
+                texteForce.textContent = "Moyen";
+                texteForce.style.color = "#fb8c00";
+            } else if (force == 3) {
+                niveau.style.width = "75%";
+                niveau.style.background = "#fdd835";
+                texteForce.textContent = "Bon";
+                texteForce.style.color = "#888";
+            } else {
+                niveau.style.width = "100%";
+                niveau.style.background = "#43a047";
+                texteForce.textContent = "Fort ✓";
+                texteForce.style.color = "#43a047";
+            }
+        });
+
+        function soumettreInscription(e) {
+            e.preventDefault();
+            var ok = true;
+
+            var prenom = document.getElementById("prenom").value.trim();
+            var nom    = document.getElementById("nom").value.trim();
+            var email  = document.getElementById("email").value.trim();
+            var mdp    = document.getElementById("motDePasse").value;
+            var conf   = document.getElementById("confirmation").value;
+
+            // reset erreurs
+            ["errPrenom","errNom","errEmail","errMotDePasse","errConfirmation"].forEach(function(id) {
+                document.getElementById(id).textContent = "";
+            });
+
+            // validations avec regex
+            if (!regexNom.test(prenom)) {
+                document.getElementById("errPrenom").textContent = "Prénom invalide (lettres uniquement, 2-50 caractères).";
+                ok = false;
+            }
+            if (!regexNom.test(nom)) {
+                document.getElementById("errNom").textContent = "Nom invalide (lettres uniquement, 2-50 caractères).";
+                ok = false;
+            }
+            if (!regexEmail.test(email)) {
+                document.getElementById("errEmail").textContent = "Format email invalide (ex: nom@domaine.com).";
+                ok = false;
+            }
+            if (!regexMotDePasse.test(mdp)) {
+                document.getElementById("errMotDePasse").textContent = "Min. 8 caractères, 1 majuscule, 1 chiffre, 1 symbole (!@#$%^&*).";
+                ok = false;
+            }
+            if (mdp !== conf) {
+                document.getElementById("errConfirmation").textContent = "Les mots de passe ne correspondent pas.";
+                ok = false;
+            }
+
+            if (!ok) return;
+
+            // tentative inscription
+            var succes = inscrire(nom, prenom, email, mdp);
+            var msg = document.getElementById("messageInscription");
+
+            if (succes) {
+                msg.className = "message succes";
+                msg.textContent = "✓ Compte créé avec succès ! Redirection vers la connexion...";
+                msg.style.display = "block";
+                setTimeout(function() {
+                    window.location.href = "connexion.html";
+                }, 2000);
+            } else {
+                msg.className = "message erreur-msg";
+                msg.textContent = "✗ Cet email est déjà utilisé.";
+                msg.style.display = "block";
+            }
+        }
+
+        function toggleMenu() {
+            document.getElementById("menuNav").classList.toggle("ouvert");
+        }
+    </script>
+</body>
+</html>

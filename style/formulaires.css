@@ -1,0 +1,163 @@
+/* styles des formulaires connexion et inscription */
+
+.form-page {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background: #f5f7fa;
+}
+
+.form-card {
+    background: white;
+    border-radius: 12px;
+    padding: 35px 30px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    border: 1px solid #e0e0e0;
+}
+
+.form-card h2 {
+    font-size: 22px;
+    color: #1a73e8;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.form-sous-titre {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* message retour */
+.message {
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.message.succes {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+
+.message.erreur-msg {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+}
+
+/* champs */
+.champ {
+    margin-bottom: 16px;
+}
+
+.champ label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #444;
+    margin-bottom: 5px;
+}
+
+.champ input,
+.champ select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fafafa;
+}
+
+.champ input:focus,
+.champ select:focus {
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 3px rgba(26,115,232,0.1);
+    background: white;
+}
+
+.erreur {
+    display: block;
+    color: #d32f2f;
+    font-size: 12px;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+/* champs cote a cote */
+.champ-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* indicateur de force */
+.force-mdp {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.barre-force {
+    flex: 1;
+    height: 5px;
+    background: #e0e0e0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+#niveauForce {
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    transition: width 0.3s, background 0.3s;
+}
+
+#texteForce {
+    font-size: 12px;
+    font-weight: bold;
+    width: 55px;
+    text-align: right;
+}
+
+/* bouton du form */
+.btn-form {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    margin-top: 8px;
+    border-radius: 8px;
+}
+
+.form-lien {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #555;
+}
+
+.form-lien a {
+    color: #1a73e8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.form-lien a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .form-card { padding: 25px 18px; }
+    .champ-row { grid-template-columns: 1fr; }
+}

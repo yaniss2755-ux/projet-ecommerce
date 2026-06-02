@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AzazgaStore PC - Connexion</title>
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="../style/formulaires.css">
+</head>
+<body>
+
+    <nav>
+        <a href="../index.html" class="logo">Azazga<span>Store</span> PC</a>
+        <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </button>
+        <ul id="menuNav">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="produits.html">Produits</a></li>
+            <li><a href="panier.html" class="panier-btn">🛒 Panier <span id="compteurPanier">0</span></a></li>
+            <li><a href="connexion.html" class="actif" id="lienConnexion">Connexion</a></li>
+            <li><a href="inscription.html">Inscription</a></li>
+        </ul>
+    </nav>
+
+    <div class="form-page">
+        <div class="form-card">
+            <h2>🔐 Connexion</h2>
+            <p class="form-sous-titre">Connectez-vous à votre compte</p>
+
+            <!-- message erreur ou succes -->
+            <div id="messageConnexion" class="message" style="display:none;"></div>
+
+            <form id="formConnexion" onsubmit="soumettreConnexion(event)" novalidate>
+
+                <div class="champ">
+                    <label for="email">Adresse email *</label>
+                    <input type="email" id="email" placeholder="exemple@mail.com">
+                    <span class="erreur" id="errEmail"></span>
+                </div>
+
+                <div class="champ">
+                    <label for="motDePasse">Mot de passe *</label>
+                    <input type="password" id="motDePasse" placeholder="Votre mot de passe">
+                    <span class="erreur" id="errMotDePasse"></span>
+                </div>
+
+                <button type="submit" class="btn-bleu btn-form">Se connecter</button>
+            </form>
+
+            <p class="form-lien">
+                Pas de compte ? <a href="inscription.html">Créer un compte</a>
+            </p>
+            <p style="font-size:12px; color:#999; margin-top:10px; text-align:center;">
+                Compte démo : admin@techstore.dz / Admin123!
+            </p>
+        </div>
+    </div>
+
+    <script src="../javascript/auth.js"></script>
+    <script src="../javascript/panier.js"></script>
+    <script src="../javascript/produits.js"></script>
+    <script>
+        window.onload = function() {
+            majCompteurPanier();
+            // si deja connecte, rediriger
+            if (estConnecte()) {
+                window.location.href = "../index.html";
+            }
+        };
+
+        // expressions regulieres pour la validation
+        var regexEmail = /^[a-zA-Z0-9._\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
+
+        function soumettreConnexion(e) {
+            e.preventDefault();
+            var ok = true;
+
+            var email = document.getElementById("email").value.trim();
+            var mdp = document.getElementById("motDePasse").value;
+
+            // reset des erreurs
+            document.getElementById("errEmail").textContent = "";
+            document.getElementById("errMotDePasse").textContent = "";
+
+            // validation email
+            if (email == "") {
+                document.getElementById("errEmail").textContent = "L'email est obligatoire.";
+                ok = false;
+            } else if (!regexEmail.test(email)) {
+                document.getElementById("errEmail").textContent = "Format email invalide.";
+                ok = false;
+            }
+
+            // validation mot de passe
+            if (mdp == "") {
+                document.getElementById("errMotDePasse").textContent = "Le mot de passe est obligatoire.";
+                ok = false;
+            } else if (mdp.length < 6) {
+                document.getElementById("errMotDePasse").textContent = "Minimum 6 caractères.";
+                ok = false;
+            }
+
+            if (!ok) return;
+
+            // tentative de connexion
+            var succes = connecter(email, mdp);
+            var msg = document.getElementById("messageConnexion");
+
+            if (succes) {
+                msg.className = "message succes";
+                msg.textContent = "✓ Connexion réussie ! Redirection...";
+                msg.style.display = "block";
+                setTimeout(function() {
+                    window.location.href = "../index.html";
+                }, 1500);
+            } else {
+                msg.className = "message erreur-msg";
+                msg.textContent = "✗ Email ou mot de passe incorrect.";
+                msg.style.display = "block";
+            }
+        }
+
+        function toggleMenu() {
+            document.getElementById("menuNav").classList.toggle("ouvert");
+        }
+    </script>
+</body>
+</html>

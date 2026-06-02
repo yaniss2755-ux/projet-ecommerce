@@ -1,0 +1,222 @@
+/* style principal du site */
+/* auteur : groupe projet web */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(#2f4e39, #7e79c4);
+    min-height: 100vh;
+    color: #333;
+}
+
+/* ---- NAVBAR ---- */
+nav {
+    background-color: #1a73e8;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #ffd600;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+nav ul li a:hover {
+    background-color: rgba(255,255,255,0.2);
+}
+
+nav ul li a.actif {
+    background-color: rgba(255,255,255,0.25);
+    font-weight: bold;
+}
+
+#nomUser {
+    color: #ffd600;
+    font-size: 14px;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+#lienDeconnexion {
+    display: none;
+    color: white;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#lienDeconnexion:hover {
+    background: rgba(255,0,0,0.3);
+}
+
+/* compteur panier */
+.panier-btn {
+    position: relative;
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.2s;
+}
+
+.panier-btn:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+#compteurPanier {
+    display: none;
+    background: #ff4444;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+    text-align: center;
+    line-height: 20px;
+    font-weight: bold;
+}
+
+/* menu hamburger mobile */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 5px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+}
+
+/* ---- CONTENU ---- */
+.contenu {
+    margin-top: 60px;
+    padding: 30px 20px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 80px;
+}
+
+/* ---- BOUTONS ---- */
+.btn-bleu {
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-bleu:hover {
+    background-color: #1557b0;
+}
+
+.btn-blanc {
+    background-color: white;
+    color: #1a73e8;
+    border: 2px solid #1a73e8;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-blanc:hover {
+    background-color: #e8f0fe;
+}
+
+/* ---- FOOTER ---- */
+footer {
+    background-color: #2c2c2c;
+    color: #aaa;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    font-size: 14px;
+}
+
+footer a {
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+    nav ul {
+        display: none;
+        position: fixed;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: #1a73e8;
+        flex-direction: column;
+        padding: 10px;
+        gap: 5px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    nav ul.ouvert {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+}

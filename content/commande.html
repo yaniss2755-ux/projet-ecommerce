@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AzazgaStore PC - Commande</title>
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="../style/formulaires.css">
+    <link rel="stylesheet" href="../style/commande.css">
+</head>
+<body>
+
+    <nav>
+        <a href="../index.html" class="logo">Azazga<span>Store</span> PC</a>
+        <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </button>
+        <ul id="menuNav">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="produits.html">Produits</a></li>
+            <li><a href="commande.html" class="actif">Commande</a></li>
+            <li><a href="panier.html" class="panier-btn">🛒 Panier <span id="compteurPanier">0</span></a></li>
+            <li><span id="nomUser"></span></li>
+            <li><a href="connexion.html" id="lienConnexion">Connexion</a></li>
+            <li><button onclick="deconnecter()" id="lienDeconnexion">Déconnexion</button></li>
+        </ul>
+    </nav>
+
+    <div class="contenu">
+        <h1 class="titre-page">📦 Passer une commande</h1>
+
+        <!-- confirmation (masquee au debut) -->
+        <div id="confirmation" class="confirmation-box" style="display:none;">
+            <div class="confirm-icone">✅</div>
+            <h2>Commande confirmée !</h2>
+            <p>Merci pour votre commande. Vous serez livré(e) sous 48h.</p>
+            <div class="confirm-details">
+                <p><strong>N° de commande :</strong> <span id="confNumero"></span></p>
+                <p><strong>Total :</strong> <span id="confTotal"></span></p>
+                <p><strong>Adresse :</strong> <span id="confAdresse"></span></p>
+            </div>
+            <a href="produits.html" class="btn-bleu" style="display:inline-block; margin-top:20px;">
+                Continuer mes achats
+            </a>
+        </div>
+
+        <!-- layout commande -->
+        <div class="commande-layout" id="layoutCommande">
+
+            <!-- formulaire livraison -->
+            <div class="form-livraison">
+                <h2>📍 Informations de livraison</h2>
+
+                <form id="formCommande" onsubmit="soumettreCommande(event)" novalidate>
+
+                    <div class="champ-row">
+                        <div class="champ">
+                            <label for="cmdPrenom">Prénom *</label>
+                            <input type="text" id="cmdPrenom" placeholder="Karim">
+                            <span class="erreur" id="errCmdPrenom"></span>
+                        </div>
+                        <div class="champ">
+                            <label for="cmdNom">Nom *</label>
+                            <input type="text" id="cmdNom" placeholder="Benali">
+                            <span class="erreur" id="errCmdNom"></span>
+                        </div>
+                    </div>
+
+                    <div class="champ">
+                        <label for="cmdTel">Téléphone *</label>
+                        <input type="tel" id="cmdTel" placeholder="05XXXXXXXX ou 06XXXXXXXX">
+                        <span class="erreur" id="errCmdTel"></span>
+                    </div>
+
+                    <div class="champ">
+                        <label for="cmdAdresse">Adresse complète *</label>
+                        <input type="text" id="cmdAdresse" placeholder="N° rue, quartier, commune...">
+                        <span class="erreur" id="errCmdAdresse"></span>
+                    </div>
+
+                    <div class="champ-row">
+                        <div class="champ">
+                            <label for="cmdWilaya">Wilaya *</label>
+                            <select id="cmdWilaya">
+                                <option value="">-- Choisir --</option>
+                                <option>Alger</option><option>Oran</option>
+                                <option>Constantine</option><option>Annaba</option>
+                                <option>Blida</option><option>Batna</option>
+                                <option>Sétif</option><option>Tizi Ouzou</option>
+                                <option>Béjaïa</option><option>Tlemcen</option>
+                                <option>Sidi Bel Abbès</option><option>Biskra</option>
+                                <option>Boumerdès</option><option>Tipaza</option>
+                                <option>Médéa</option><option>Chlef</option>
+                                <option>Mostaganem</option><option>Skikda</option>
+                                <option>Guelma</option><option>Jijel</option>
+                                <option>Ouargla</option><option>El Oued</option>
+                                <option>Ghardaïa</option><option>Laghouat</option>
+                                <option>Mascara</option><option>Relizane</option>
+                                <option>Tiaret</option><option>Djelfa</option>
+                                <option>M'Sila</option><option>Bouira</option>
+                                <option>Khenchela</option><option>Souk Ahras</option>
+                                <option>Tébessa</option><option>Oum El Bouaghi</option>
+                                <option>Bordj Bou Arréridj</option><option>Mila</option>
+                                <option>Aïn Defla</option><option>Aïn Témouchent</option>
+                                <option>Naâma</option><option>El Bayadh</option>
+                                <option>Tissemsilt</option><option>El Tarf</option>
+                                <option>Saïda</option><option>Béchar</option>
+                                <option>Adrar</option><option>Tamanrasset</option>
+                                <option>Tindouf</option><option>Illizi</option>
+                            </select>
+                            <span class="erreur" id="errCmdWilaya"></span>
+                        </div>
+                        <div class="champ">
+                            <label for="cmdCodePostal">Code postal</label>
+                            <input type="text" id="cmdCodePostal" placeholder="16000" maxlength="5">
+                        </div>
+                    </div>
+
+                    <div class="champ">
+                        <label>Mode de paiement *</label>
+                        <div class="options-paiement">
+                            <label class="option-paiement">
+                                <input type="radio" name="paiement" value="livraison" checked>
+                                💵 Paiement à la livraison
+                            </label>
+                            <label class="option-paiement">
+                                <input type="radio" name="paiement" value="ccp">
+                                🏦 Virement CCP
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-bleu btn-form">✅ Confirmer la commande</button>
+                </form>
+            </div>
+
+            <!-- recap commande -->
+            <div class="recap-commande">
+                <h2>🧾 Récapitulatif</h2>
+                <div id="recapItems"></div>
+                <div class="recap-totaux">
+                    <div class="total-ligne"><span>Sous-total :</span><span id="recapSousTotal">--</span></div>
+                    <div class="total-ligne"><span>Livraison :</span><span id="recapLivraison">--</span></div>
+                    <div class="total-ligne total-final"><span>Total :</span><span id="recapTotal">--</span></div>
+                </div>
+                <p style="font-size:12px; color:#43a047; text-align:center; margin-top:8px;">
+                    🎉 Livraison gratuite dès 10 000 DZD d'achat
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 AzazgaStore PC — Tous droits réservés</p>
+    </footer>
+
+    <script src="../javascript/produits.js"></script>
+    <script src="../javascript/auth.js"></script>
+    <script src="../javascript/panier.js"></script>
+    <script>
+        // regex validation
+        var regexNom      = /^[A-Za-zÀ-ÿ\s'\-]{2,50}$/;
+        var regexTel      = /^(05|06|07)[0-9]{8}$/;
+        var regexAdresse  = /^.{10,}$/;
+
+        window.onload = function() {
+            majMenu();
+            majCompteurPanier();
+            afficherRecap();
+        };
+
+        function afficherRecap() {
+            var panier = getPanier();
+            var recap = document.getElementById("recapItems");
+
+            if (panier.length == 0) {
+                recap.innerHTML = '<p style="color:#999; font-size:14px;">Panier vide.</p>';
+                return;
+            }
+
+            var html = "";
+            for (var i = 0; i < panier.length; i++) {
+                var item = panier[i];
+                html += '<div class="recap-article">';
+                html += '  <img src="' + item.image + '" alt="' + item.nom + '">';
+                html += '  <div>';
+                html += '    <p class="recap-nom">' + item.nom + ' × ' + item.quantite + '</p>';
+                html += '    <p class="recap-prix">' + (item.prix * item.quantite).toLocaleString('fr-FR') + ' DZD</p>';
+                html += '  </div>';
+                html += '</div>';
+            }
+            recap.innerHTML = html;
+
+            var sous = getTotal();
+            var livraison = sous >= 10000 ? 0 : 500;
+            document.getElementById("recapSousTotal").textContent = sous.toLocaleString('fr-FR') + " DZD";
+            document.getElementById("recapLivraison").textContent = livraison == 0 ? "Gratuit" : "500 DZD";
+            document.getElementById("recapTotal").textContent = (sous + livraison).toLocaleString('fr-FR') + " DZD";
+        }
+
+        function soumettreCommande(e) {
+            e.preventDefault();
+            var ok = true;
+
+            var prenom  = document.getElementById("cmdPrenom").value.trim();
+            var nom     = document.getElementById("cmdNom").value.trim();
+            var tel     = document.getElementById("cmdTel").value.trim();
+            var adresse = document.getElementById("cmdAdresse").value.trim();
+            var wilaya  = document.getElementById("cmdWilaya").value;
+
+            // reset erreurs
+            ["errCmdPrenom","errCmdNom","errCmdTel","errCmdAdresse","errCmdWilaya"].forEach(function(id) {
+                document.getElementById(id).textContent = "";
+            });
+
+            if (!regexNom.test(prenom)) {
+                document.getElementById("errCmdPrenom").textContent = "Prénom invalide.";
+                ok = false;
+            }
+            if (!regexNom.test(nom)) {
+                document.getElementById("errCmdNom").textContent = "Nom invalide.";
+                ok = false;
+            }
+            if (!regexTel.test(tel)) {
+                document.getElementById("errCmdTel").textContent = "Numéro invalide (ex: 0555123456).";
+                ok = false;
+            }
+            if (!regexAdresse.test(adresse)) {
+                document.getElementById("errCmdAdresse").textContent = "Adresse trop courte (min. 10 caractères).";
+                ok = false;
+            }
+            if (wilaya == "") {
+                document.getElementById("errCmdWilaya").textContent = "Veuillez choisir une wilaya.";
+                ok = false;
+            }
+
+            if (!ok) return;
+
+            // verifier panier non vide
+            if (getPanier().length == 0) {
+                alert("Votre panier est vide !");
+                return;
+            }
+
+            // creer le numero de commande
+            var numero = "TS-" + Date.now().toString().slice(-6);
+            var sous = getTotal();
+            var livraison = sous >= 10000 ? 0 : 500;
+            var total = sous + livraison;
+
+            // afficher la confirmation
+            document.getElementById("layoutCommande").style.display = "none";
+            var conf = document.getElementById("confirmation");
+            conf.style.display = "block";
+            document.getElementById("confNumero").textContent = numero;
+            document.getElementById("confTotal").textContent = total.toLocaleString('fr-FR') + " DZD";
+            document.getElementById("confAdresse").textContent = adresse + ", " + wilaya;
+
+            // vider le panier
+            localStorage.removeItem("panier");
+            majCompteurPanier();
+
+            // scroller vers le haut
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMenu() {
+            document.getElementById("menuNav").classList.toggle("ouvert");
+        }
+    </script>
+</body>
+</html>

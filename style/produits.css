@@ -1,0 +1,232 @@
+/* styles de la page produits */
+
+.titre-page {
+    font-size: 26px;
+    color: #1a73e8;
+    margin-bottom: 20px;
+    border-left: 4px solid #1a73e8;
+    padding-left: 12px;
+}
+
+/* barre de controles */
+.barre-controles {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+}
+
+#recherche {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 100%;
+    max-width: 400px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+#recherche:focus {
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 2px rgba(26,115,232,0.1);
+}
+
+.filtres {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-filtre {
+    background: #f5f7fa;
+    color: #555;
+    border: 1px solid #ddd;
+    padding: 7px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.btn-filtre:hover {
+    background: #e8f0fe;
+    border-color: #1a73e8;
+    color: #1a73e8;
+}
+
+.btn-filtre.actif {
+    background: #1a73e8;
+    color: white;
+    border-color: #1a73e8;
+    font-weight: bold;
+}
+
+/* grille produits */
+.produits-grille {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.produit-carte {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: pointer;
+}
+
+.produit-carte:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    transform: translateY(-4px);
+}
+
+.produit-carte img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.produit-info {
+    padding: 14px;
+}
+
+.badge-categorie {
+    display: inline-block;
+    background: #e8f0fe;
+    color: #1a73e8;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-transform: capitalize;
+}
+
+.produit-info h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+    color: #222;
+}
+
+.produit-info p {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.produit-bas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.prix {
+    font-size: 15px;
+    font-weight: bold;
+    color: #1a73e8;
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+}
+
+.modal-contenu {
+    background: white;
+    border-radius: 12px;
+    max-width: 650px;
+    width: 100%;
+    display: flex;
+    gap: 20px;
+    padding: 25px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-contenu img {
+    width: 250px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.modal-info {
+    flex: 1;
+}
+
+.modal-info h2 {
+    font-size: 20px;
+    color: #222;
+    margin: 10px 0 10px;
+}
+
+.modal-info p {
+    color: #555;
+    line-height: 1.6;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.modal-bas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.prix-grand {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1a73e8;
+}
+
+.modal-fermer {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #f5f5f5;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 30px;
+    text-align: center;
+    color: #555;
+}
+
+.modal-fermer:hover {
+    background: #ffcccc;
+    color: red;
+}
+
+/* responsive */
+@media (max-width: 900px) {
+    .produits-grille { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .produits-grille { grid-template-columns: 1fr; }
+    .modal-contenu { flex-direction: column; }
+    .modal-contenu img { width: 100%; height: 200px; }
+}

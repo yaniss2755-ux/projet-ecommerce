@@ -1,0 +1,141 @@
+/* styles de la page panier */
+
+.panier-vide {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+}
+
+.panier-vide p {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.panier-article {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.panier-article img {
+    width: 80px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.article-info {
+    flex: 1;
+}
+
+.article-info h3 {
+    font-size: 15px;
+    color: #222;
+    margin-bottom: 5px;
+}
+
+.prix-unit {
+    color: #777;
+    font-size: 13px;
+}
+
+.article-quantite {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.article-quantite button {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1;
+    transition: all 0.2s;
+}
+
+.article-quantite button:hover {
+    background: #1a73e8;
+    color: white;
+    border-color: #1a73e8;
+}
+
+.article-quantite span {
+    font-weight: bold;
+    font-size: 15px;
+    min-width: 20px;
+    text-align: center;
+}
+
+.prix-total-article {
+    font-weight: bold;
+    color: #1a73e8;
+    font-size: 15px;
+    min-width: 100px;
+    text-align: right;
+}
+
+.btn-supprimer {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px;
+    border-radius: 5px;
+    transition: background 0.2s;
+}
+
+.btn-supprimer:hover {
+    background: #ffebee;
+}
+
+.panier-total {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+    max-width: 400px;
+    margin-left: auto;
+}
+
+.total-ligne {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.total-ligne:last-of-type {
+    border-bottom: none;
+}
+
+.total-final {
+    font-weight: bold;
+    font-size: 18px;
+    color: #1a73e8;
+    border-top: 2px solid #1a73e8 !important;
+    margin-top: 5px;
+    padding-top: 12px !important;
+}
+
+.btn-commander {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 15px;
+    padding: 13px;
+    font-size: 16px;
+    border-radius: 8px;
+}
